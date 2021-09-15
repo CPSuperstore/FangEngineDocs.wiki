@@ -29,3 +29,38 @@ This method takes the following two optional parameters. If unspecified, the sam
 - `icon_path` - The path to the window icon (.png format)
 
 It is recommended that this is the last method to be called, right before calling the `start` method for a more consistent loading sequence.
+
+## Registering a Screen
+Before the `ScreenManager` can show a screen, we need to register it. This is done with the following method:
+```python
+game.add_screen()
+```
+
+This method takes the following parameters:
+- `name` - The name to use when referencing the screen in other parts of the engine
+- `screen_cls` - The reference to your screen class. Screen classes must extend the `BaseScreen` class, or any of its derivatives (`ObjectScreen`, `BaseGridScreen`, `BaseTerminalScreen`, `BaseConsoleScreen`, `RotatableScreenBase`, and more. Each of these are described in detail in their respective sections).
+
+For example, if we had the screen:
+```python
+import FangEngine.screen_manager as screen_manager
+
+class MyScreen(screen_manager.BaseScreen):
+    pass
+```
+
+We would register the screen like so:
+```python
+game.add_screen("my_screen", MyScreen)
+```
+
+Notice how we are not instantiating the `MyScreen` class, but rather passing in a reference to the class.
+
+The naming convention for the names of screens is `snake_case`
+
+## Switching to a Different Screen
+If you want to switch to a new screen, simply call the `change_screen` method. Any screen can reference the screen manager through its `screen_manager` property.
+
+This method takes the name of the new screen to switch to. For example:
+```python
+game.change_screen("my_screen")
+```
