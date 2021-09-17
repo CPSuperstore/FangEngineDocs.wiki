@@ -64,3 +64,11 @@ This method takes the name of the new screen to switch to. For example:
 ```python
 game.change_screen("my_screen")
 ```
+
+## Starting the Game
+To start the game, simply call the `start` method like so. It takes a single parameter which is the screen you wish to be showing with the graphical window opens:
+```python
+game.start(self, initial_screen: str = None)
+```
+
+Calling this will block until the user exits the game. This will return a value from the `StatusCodes` enum which will indicate why the game closed.
